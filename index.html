@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pink Sunset Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div id="app">
+      <div class="dynamic-background"></div>
+      
+      <main class="container">
+        <header>
+          <h1>Sunset Predictor</h1>
+          <p class="subtitle">Will tonight be a pink sunset?</p>
+        </header>
+
+        <section class="search-section glass-panel">
+          <form id="location-form">
+            <button type="button" id="geolocate-btn" title="Use my location">
+              <span id="geo-icon">📍</span>
+            </button>
+            <input type="text" id="location-input" placeholder="Enter a city name..." autocomplete="off" required>
+            <button type="submit" id="search-btn">Predict</button>
+          </form>
+          <div id="search-results" class="hidden"></div>
+        </section>
+
+        <section id="results-section" class="results-section glass-panel hidden">
+          <div class="location-header">
+            <h2 id="display-location">New York, NY</h2>
+            <p id="display-time">Sunset at 7:45 PM</p>
+            <div id="date-selector" class="date-selector"></div>
+          </div>
+
+          <div class="score-container">
+            <div class="score-ring">
+              <svg viewBox="0 0 36 36" class="circular-chart">
+                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="circle" id="score-circle-path" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+              <div class="score-value-wrapper">
+                <span id="score-value">--</span>
+                <span class="score-max">/100</span>
+              </div>
+            </div>
+            <h3 id="score-verdict" class="verdict">Awaiting Prediction</h3>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-icon">☁️</span>
+              <div class="metric-info">
+                <span class="metric-label">Mid/High Clouds</span>
+                <span id="metric-high-clouds" class="metric-value">--%</span>
+              </div>
+            </div>
+             <div class="metric-card">
+              <span class="metric-icon">🌫️</span>
+              <div class="metric-info">
+                <span class="metric-label">Low Clouds</span>
+                <span id="metric-low-clouds" class="metric-value">--%</span>
+              </div>
+            </div>
+            <div class="metric-card">
+              <span class="metric-icon">💧</span>
+              <div class="metric-info">
+                <span class="metric-label">Humidity</span>
+                <span id="metric-humidity" class="metric-value">--%</span>
+              </div>
+            </div>
+            <div class="metric-card">
+              <span class="metric-icon">👁️</span>
+              <div class="metric-info">
+                <span class="metric-label">Visibility</span>
+                <span id="metric-visibility" class="metric-value">-- km</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <div id="loading-spinner" class="spinner hidden"></div>
+        <div id="error-message" class="error-toast hidden"></div>
+
+      </main>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
